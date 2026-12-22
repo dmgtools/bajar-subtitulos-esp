@@ -175,8 +175,9 @@ díselo al usuario. Además:
   "es" (castellano) y un "castellano" del E05 subido como E06. Por eso el script decide el
   dialecto leyendo el texto: castellano = `vosotros/os/vale/chaval/leches/-áis/-éis...`;
   latino = `ustedes/computadora/celular/carro/enojado/ahorita...`.
-- **Comprueba episodio y duración**: el script descarta subtítulos cuyo nombre indica otro
-  episodio o cuyo último tiempo no encaja con la duración del vídeo.
+- **Comprueba serie, episodio y duración**: el script descarta subtítulos de otra serie (OpenSubtitles
+  mezcla varias cuando no tiene la buscada), cuyo nombre indica otro episodio o cuyo último tiempo no
+  encaja con la duración del vídeo.
 - **Cómo elige entre varios castellanos**: 1) sincronía (`sincronía=` en la salida: mismo
   archivo por hash o mismo release por grupo/plataforma/fps), 2) más señales de castellano
   (`españa=`), 3) puntuación de [subliminal](https://github.com/Diaoul/subliminal). La puntuación solo desempata: un +2 por coincidir en
