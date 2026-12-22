@@ -16,7 +16,7 @@ Si se lo pides, también baja **solo inglés** o **traduce el inglés al castell
 sin conexión.
 
 El núcleo (paquete `subtitulos/`) es el mismo que usa la app de escritorio
-[Bajar Subtítulos ESP](https://github.com/danimagan/bajar-subtitulos-esp-app) para
+[Bajar Subtítulos ESP](https://github.com/dmgtools/bajar-subtitulos-esp-app) para
 Windows y Linux: las dos buscan y eligen los subtítulos igual.
 
 ## Características
@@ -118,7 +118,7 @@ Con Node.js instalado, un solo comando la instala para tus agentes con
 [`skills`](https://skills.sh) (te pregunta en cuáles):
 
 ```
-npx skills add danimagan/bajar-subtitulos-esp -g
+npx skills add dmgtools/bajar-subtitulos-esp -g
 ```
 
 Para elegir los agentes directamente: `-a claude-code -a codex -a opencode`. La primera vez
@@ -140,13 +140,13 @@ OpenSubtitles, sigue el paso 3 de la instalación manual.
    OpenCode la leen ahí) y enlázala desde `~/.agents/skills` para Codex:
    - Linux/macOS:
      ```
-     git clone https://github.com/danimagan/bajar-subtitulos-esp ~/.claude/skills/bajar-subtitulos-esp
+     git clone https://github.com/dmgtools/bajar-subtitulos-esp ~/.claude/skills/bajar-subtitulos-esp
      mkdir -p ~/.agents/skills
      ln -s ~/.claude/skills/bajar-subtitulos-esp ~/.agents/skills/bajar-subtitulos-esp
      ```
    - Windows (PowerShell; la unión de directorios no necesita permisos de administrador):
      ```
-     git clone https://github.com/danimagan/bajar-subtitulos-esp "$HOME\.claude\skills\bajar-subtitulos-esp"
+     git clone https://github.com/dmgtools/bajar-subtitulos-esp "$HOME\.claude\skills\bajar-subtitulos-esp"
      New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
      New-Item -ItemType Junction -Path "$HOME\.agents\skills\bajar-subtitulos-esp" -Target "$HOME\.claude\skills\bajar-subtitulos-esp"
      ```
@@ -301,7 +301,7 @@ los proveedores.
   búsqueda en internet, en lugar de colgarse o agotar la memoria. Tampoco se queda esperando en
   discos lentos: si extraer una pista tardaría más de 15 s, la salta.
 - **Traductor comprobado**: se descarga por HTTPS de la Release
-  [`traductor-en-es-1`](https://github.com/danimagan/bajar-subtitulos-esp-app/releases/tag/traductor-en-es-1)
+  [`traductor-en-es-1`](https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/tag/traductor-en-es-1)
   del repositorio de la app y solo se guarda si su SHA-256 coincide con el fijado en el código.
   La descarga y la descompresión tienen un tope de 400 MB, y del `.zip` solo se sacan los
   archivos esperados, por su nombre, sin usar las rutas que traiga. La traducción se hace en tu
