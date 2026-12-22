@@ -177,7 +177,15 @@ díselo al usuario. Además:
   latino = `ustedes/computadora/celular/carro/enojado/ahorita...`.
 - **Comprueba serie, episodio y duración**: el script descarta subtítulos de otra serie (OpenSubtitles
   mezcla varias cuando no tiene la buscada), cuyo nombre indica otro episodio o cuyo último tiempo no
-  encaja con la duración del vídeo.
+  encaja con la duración del vídeo. Los de otra serie se quitan antes de descargar y la salida lo dice:
+  `N candidatos descartados: no son de la serie «...»`. Si esa serie no es la del vídeo, el nombre del
+  archivo es confuso: díselo al usuario. Límites: si la web responde con una sola serie, distinta de la
+  buscada, se acepta (puede ser el título original); y en las películas no se comprueba el título.
+- **Títulos con números** («24», «1923», «The 100»): guessit los toma por una fecha, un año o un
+  episodio. El script usa lo que hay en el nombre del archivo antes de la marca de episodio (`S01E06`,
+  `1x06`, `Cap.106`) o del primer corchete.
+- **Si el usuario dice que un subtítulo es de otra serie o de otro episodio**, repite con `--force` solo
+  ese vídeo: sin `--force`, un `.srt` en castellano no se toca. Del anterior queda copia en `backup`.
 - **Cómo elige entre varios castellanos**: 1) sincronía (`sincronía=` en la salida: mismo
   archivo por hash o mismo release por grupo/plataforma/fps), 2) más señales de castellano
   (`españa=`), 3) puntuación de [subliminal](https://github.com/Diaoul/subliminal). La puntuación solo desempata: un +2 por coincidir en

@@ -1,13 +1,13 @@
 # Política de seguridad
 
-## Versiones con soporte
+## ✅ Versiones con soporte
 
 Solo se corrige la última versión publicada en
 [Releases](https://github.com/dmgtools/bajar-subtitulos-esp/releases). Si usas una
 anterior, actualiza antes de informar (`npx skills update` o `git pull` en la carpeta de la
 skill).
 
-## Cómo avisar de un problema de seguridad
+## 📣 Cómo avisar de un problema de seguridad
 
 Avisa **en privado**, no en una issue pública:
 
@@ -20,7 +20,7 @@ Avisa **en privado**, no en una issue pública:
 Es un proyecto mantenido por voluntarios: se responde en cuanto sea posible y, si se
 confirma el problema, se publica una versión corregida y se menciona en sus notas.
 
-## Qué entra en el alcance
+## 🎯 Qué entra en el alcance
 
 - El script `bajar_subs.py` (línea de comandos) y el paquete `subtitulos/` (el núcleo, el mismo
   que el de la app [Bajar Subtítulos ESP](https://github.com/dmgtools/bajar-subtitulos-esp-app)):
@@ -38,4 +38,4 @@ u otras dependencias (avisa a sus autores), la calidad de las traducciones del m
 reproductores de vídeo.
 
 Las medidas de seguridad de la skill se describen en la sección
-[Seguridad del README](README.md#seguridad).
+[Seguridad del README](README.md#-seguridad).

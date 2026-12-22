@@ -1,5 +1,10 @@
 # bajar-subtitulos-esp
 
+[![Versión](https://img.shields.io/github/v/release/dmgtools/bajar-subtitulos-esp?label=versi%C3%B3n)](https://github.com/dmgtools/bajar-subtitulos-esp/releases/latest)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+![Python 3.10 o posterior](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Windows, Linux y macOS](https://img.shields.io/badge/sistemas-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
+
 Skill para agentes de programación ([Claude Code](https://claude.com/claude-code),
 [Codex](https://developers.openai.com/codex) y [OpenCode](https://opencode.ai)) que consigue
 **subtítulos en castellano (español de España)** para películas y series en inglés, con un
@@ -19,7 +24,7 @@ El núcleo (paquete `subtitulos/`) es el mismo que usa la app de escritorio
 [Bajar Subtítulos ESP](https://github.com/dmgtools/bajar-subtitulos-esp-app) para
 Windows y Linux: las dos buscan y eligen los subtítulos igual.
 
-## Características
+## ✨ Características
 
 - **Castellano de España, no latino.** Las etiquetas de idioma de las webs no son fiables
   (latinos marcados como "es", episodios mal subidos). El script decide el dialecto por el
@@ -43,8 +48,10 @@ Windows y Linux: las dos buscan y eligen los subtítulos igual.
   Descarga todos los candidatos en español y se queda con el mejor castellano: primero el
   que se hizo para el mismo archivo o el mismo release (va sincronizado) y, entre los demás,
   el que tiene más señales de castellano.
-- **Validación de cada candidato**: descarta subtítulos de otro episodio (según el nombre del
-  release) o cuya duración no encaja con la del vídeo.
+- **Validación de cada candidato**: descarta subtítulos de otra serie, de otro episodio (según el
+  nombre del release) o cuya duración no encaja con la del vídeo. La serie se comprueba antes de
+  descargar nada: OpenSubtitles, si no tiene la que buscas, responde con el mismo número de episodio
+  de otras. La salida dice cuántos se han descartado.
 - **Plan B escalonado**: castellano › latino › inglés. Si solo hay latino, lo guarda (prefiriendo
   la pista incrustada, que va perfectamente sincronizada) y lo avisa claramente. Si no hay nada
   en español, baja inglés (primero la pista incrustada, prefiriendo SDH).
@@ -63,19 +70,20 @@ Windows y Linux: las dos buscan y eligen los subtítulos igual.
   `PENDIENTE (límite)` para la siguiente), descarga como mucho 5 candidatos por vídeo
   alternando proveedores y hace una pausa de 3 s entre vídeos.
 - **Robusto con nombres raros**: toma el nombre de la serie del archivo y no de la carpeta
-  (una carpeta `<SERIE> - FULL` hacía que la serie se buscara como "<SERIE> FULL").
+  (así, una carpeta `<SERIE> - FULL` no hace que se busque "<SERIE> FULL") y reconoce los títulos
+  con números («24», «1923», «The 100»…) sin confundirlos con una fecha, un año o un episodio.
 - **Migra el formato antiguo**: renombra los `.es.srt` / `.en.srt` de versiones anteriores a
   `<video>.srt`.
 
-## Cómo funciona
+## 🔍 Cómo funciona
 
 ```
 para cada vídeo de la carpeta (recursivo, ignora "sample"):
   1. ¿Ya hay <video>.srt en castellano?  → no hace nada
   2. Pistas incrustadas (MKV/MP4)        → si hay castellano, lo extrae y termina
                                            (si leer el vídeo tardaría más de 15 s, lo salta)
-  3. Proveedores en internet             → descarga candidatos en español, comprueba
-                                           dialecto, episodio y duración
+  3. Proveedores en internet             → descarta los de otra serie, descarga candidatos en
+                                           español y comprueba dialecto, episodio y duración
   4. Elige: castellano › latino (incrustado › web) › inglés (incrustado › web)
   5. Guarda <video>.srt si mejora lo que hubiera (castellano › latino › traducido › inglés)
      y lo apunta en el RESUMEN
@@ -106,7 +114,7 @@ Con `--traducir`, los estados son `TRADUCIDO`, `TRADUCIDO (incrustado)`, `TRADUC
 `TRADUCIDO (de su .srt)` y `ya tenía traducido`; con `--solo-ingles`, `INGLÉS`,
 `INGLÉS (incrustado)`, `INGLÉS (de .en.srt)` y `ya tenía inglés`.
 
-## Instalación
+## 📥 Instalación
 
 Requisitos: Python 3.10+ y al menos uno de estos agentes: Claude Code, Codex u OpenCode.
 Funciona en Windows, Linux y macOS. No hay que editar ninguna ruta: todo se guarda en la
@@ -180,7 +188,7 @@ OpenSubtitles, sigue el paso 3 de la instalación manual.
    permiten unas pocas descargas al día. Se usa el nombre de usuario, no el email. Cuando se agota
    el cupo, el script lo dice y sigue con los demás.
 
-## Uso
+## 🚀 Uso
 
 Pídeselo al agente con tus palabras (*"baja subtítulos de esta carpeta"*, *"baja solo los
 subtítulos en inglés"*, *"tradúceme al castellano los subtítulos en inglés"*) o invoca la skill
@@ -232,7 +240,7 @@ sale de él y no hay que pagar ni registrarse en ningún servicio.
   para [CTranslate2](https://github.com/OpenNMT/CTranslate2). La primera vez se descarga (unos
   215 MB) y se guarda en `~/.subtitulos-esp/modelos/traductor-en-es-1`; si ya lo bajó la app, no
   se vuelve a descargar. Las bibliotecas que necesita vienen en `requirements.txt` (ver
-  [Instalación](#instalación)).
+  [Instalación](#-instalación)).
 - Conserva los tiempos de cada línea y la cursiva, y quita las anotaciones para sordos
   (`[risas]`, `(SUSPIRA)`, `MAEVE:`) y las etiquetas de formato.
 - Una frase partida entre varias líneas se traduce entera y se reparte; en un diálogo con guiones,
@@ -248,7 +256,16 @@ sale de él y no hay que pagar ni registrarse en ningún servicio.
 > Es una traducción automática: se entiende, pero no es tan buena como un subtítulo hecho por
 > personas.
 
-## Archivos
+### Si un subtítulo no es el de tu vídeo
+
+Vuelve a buscarlo con `--force` (o pídele al agente que lo rehaga): sin esa opción, un `.srt` que ya
+está en castellano no se toca. Del anterior se guarda una copia en `~/.subtitulos-esp/backup`.
+
+```
+python -I bajar_subs.py "Mi serie/Temporada 1/Episodio 6.mkv" --force
+```
+
+## 📁 Archivos
 
 | Archivo          | Contenido                                                            |
 |------------------|----------------------------------------------------------------------|
@@ -265,7 +282,7 @@ sale de él y no hay que pagar ni registrarse en ningún servicio.
 | `SECURITY.md`    | Política de seguridad y cómo avisar de un problema                   |
 | `LICENSE`        | Licencia MIT                                                         |
 
-## Uso responsable
+## 🤝 Uso responsable
 
 Este proyecto no aloja ni distribuye subtítulos: solo los busca en proveedores públicos y
 los descarga para los vídeos que ya tienes. Cada proveedor tiene sus propias condiciones de
@@ -277,7 +294,7 @@ por ejecución, 5 descargas por vídeo y una pausa entre vídeos) están para es
 carpeta tiene más, deja que lo pendiente se procese en otra ejecución en lugar de quitar el
 límite.
 
-## Seguridad
+## 🔒 Seguridad
 
 La skill trata todo lo que llega de fuera como datos no fiables: los subtítulos descargados,
 las pistas incrustadas en los vídeos, los nombres de pistas y de releases y las respuestas de
@@ -328,7 +345,7 @@ python -I tests/test_skill.py
 ¿Has encontrado un problema de seguridad? Avisa en privado como se explica en
 [SECURITY.md](SECURITY.md), no en una issue pública.
 
-## Licencia
+## 📄 Licencia
 
 [MIT](LICENSE): puedes usar, copiar, modificar y redistribuir el código libremente,
 manteniendo el aviso de copyright. Se ofrece tal cual, sin garantías.
