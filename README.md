@@ -1,4 +1,4 @@
-# bajar-subtitulos-esp
+# <img src="docs/icono.svg" alt="" width="48" height="48" align="center"> bajar-subtitulos-esp
 
 [![Versión](https://img.shields.io/github/v/release/dmgtools/bajar-subtitulos-esp?label=versi%C3%B3n)](https://github.com/dmgtools/bajar-subtitulos-esp/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
