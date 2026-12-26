@@ -5,6 +5,12 @@
 ![Python 3.10 o posterior](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Windows, Linux y macOS](https://img.shields.io/badge/sistemas-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 
+> ⚠️ **Aviso: úsalo bajo tu propia responsabilidad**
+>
+> Este proyecto se ofrece «tal cual», sin garantías de ningún tipo. Si lo clonas, lo descargas o lo usas, la
+> responsabilidad es solo tuya: en la medida en que lo permita la ley, el autor no responde de los daños, las pérdidas
+> de datos ni otros problemas que pueda causar.
+
 Skill para agentes de programación ([Claude Code](https://claude.com/claude-code),
 [Codex](https://developers.openai.com/codex) y [OpenCode](https://opencode.ai)) que consigue
 **subtítulos en castellano (español de España)** para películas y series en inglés, con un
