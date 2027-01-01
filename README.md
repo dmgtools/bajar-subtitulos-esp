@@ -1,6 +1,6 @@
 # <img src="docs/icono.svg" alt="" width="48" height="48" align="center"> bajar-subtitulos-esp
 
-[![Versión](https://img.shields.io/github/v/release/dmgtools/bajar-subtitulos-esp?label=versi%C3%B3n)](https://github.com/dmgtools/bajar-subtitulos-esp/releases/latest)
+[![Versión](https://img.shields.io/github/v/release/danimagan/bajar-subtitulos-esp?label=versi%C3%B3n)](https://github.com/danimagan/bajar-subtitulos-esp/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 ![Python 3.10 o posterior](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Windows, Linux y macOS](https://img.shields.io/badge/sistemas-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
@@ -132,7 +132,7 @@ Con Node.js instalado, un solo comando la instala para tus agentes con
 [`skills`](https://skills.sh) (te pregunta en cuáles):
 
 ```
-npx skills add dmgtools/bajar-subtitulos-esp -g
+npx skills add danimagan/bajar-subtitulos-esp -g
 ```
 
 Para elegir los agentes directamente: `-a claude-code -a codex -a opencode`. La primera vez
@@ -154,13 +154,13 @@ OpenSubtitles, sigue el paso 3 de la instalación manual.
    OpenCode la leen ahí) y enlázala desde `~/.agents/skills` para Codex:
    - Linux/macOS:
      ```
-     git clone https://github.com/dmgtools/bajar-subtitulos-esp ~/.claude/skills/bajar-subtitulos-esp
+     git clone https://github.com/danimagan/bajar-subtitulos-esp ~/.claude/skills/bajar-subtitulos-esp
      mkdir -p ~/.agents/skills
      ln -s ~/.claude/skills/bajar-subtitulos-esp ~/.agents/skills/bajar-subtitulos-esp
      ```
    - Windows (PowerShell; la unión de directorios no necesita permisos de administrador):
      ```
-     git clone https://github.com/dmgtools/bajar-subtitulos-esp "$HOME\.claude\skills\bajar-subtitulos-esp"
+     git clone https://github.com/danimagan/bajar-subtitulos-esp "$HOME\.claude\skills\bajar-subtitulos-esp"
      New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
      New-Item -ItemType Junction -Path "$HOME\.agents\skills\bajar-subtitulos-esp" -Target "$HOME\.claude\skills\bajar-subtitulos-esp"
      ```

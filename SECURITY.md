@@ -3,7 +3,7 @@
 ## ✅ Versiones con soporte
 
 Solo se corrige la última versión publicada en
-[Releases](https://github.com/dmgtools/bajar-subtitulos-esp/releases). Si usas una
+[Releases](https://github.com/danimagan/bajar-subtitulos-esp/releases). Si usas una
 anterior, actualiza antes de informar (`npx skills update` o `git pull` en la carpeta de la
 skill).
 
@@ -12,7 +12,7 @@ skill).
 Avisa **en privado**, no en una issue pública:
 
 1. Entra en la pestaña **Security** del repositorio y pulsa **Report a vulnerability**
-   ([enlace directo](https://github.com/dmgtools/bajar-subtitulos-esp/security/advisories/new)).
+   ([enlace directo](https://github.com/danimagan/bajar-subtitulos-esp/security/advisories/new)).
 2. Explica qué ocurre, con qué versión y cómo reproducirlo. Si hace falta un archivo de
    ejemplo (un subtítulo o un vídeo manipulado), descríbelo o genéralo con un script pequeño;
    no adjuntes material con derechos de autor.
